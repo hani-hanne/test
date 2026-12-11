@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mailbox Giveaway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylerd.css">
+</head>
+<body>
+
+<!-- พื้นที่หิมะตก -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1>✨ ตู้จดหมายส่งความสุข ✨</h1>
+      <p id="status-badge" class="badge">กำลังโหลดสถานะ...</p>
+    </header>
+
+    <!-- พื้นที่ตู้จดหมาย -->
+    <div class="mailbox-stage">
+      <div id="flying-envelope" class="envelope hidden">
+        <div class="envelope-heart">♥</div>
+      </div>
+
+      <!-- ตัวตู้จดหมาย SVG ธีมคริสต์มาส & ปีใหม่ -->
+      <div id="mailbox" class="mailbox">
+        <svg viewBox="0 0 260 320" width="240" height="295" xmlns="http://www.w3.org/2000/svg">
+          <!-- เงาหิมะใต้ฐาน -->
+          <ellipse cx="130" cy="298" rx="75" ry="12" fill="#eef5f8" stroke="#d8e6ed" stroke-width="1.5"/>
+
+          <!-- เสาไม้ -->
+          <rect x="116" y="185" width="28" height="110" rx="6" fill="#dfc7a7" stroke="#5c534e" stroke-width="3"/>
+          <path d="M124 200 V275 M135 215 V285" stroke="#c7ae8e" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- กองหิมะนุ่มๆ ตรงโคนเสา + กล่องของขวัญจิ๋ว -->
+          <path d="M82 296 Q98 274 118 292 Q132 276 148 292 Q165 276 178 296 Z" fill="#ffffff" stroke="#5c534e" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- กล่องของขวัญเล็กข้างเสา -->
+          <rect x="148" y="274" width="20" height="18" rx="3" fill="#f7e49c" stroke="#5c534e" stroke-width="2"/>
+          <path d="M158 274 V292 M148 283 H168" stroke="#d99b9b" stroke-width="2.5"/>
+
+          <!-- ธงแจ้งเตือนด้านข้าง -->
+          <g id="mailbox-flag" class="mailbox-flag">
+            <rect x="192" y="105" width="7" height="48" rx="3.5" fill="#fffdf9" stroke="#5c534e" stroke-width="2.5"/>
+            <path d="M199 105 H224 L218 116 L224 127 H199 Z" fill="#d99b9b" stroke="#5c534e" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="195.5" cy="148" r="5" fill="#f7e49c" stroke="#5c534e" stroke-width="2"/>
+          </g>
+
+          <!-- ตัวตู้จดหมายด้านข้าง -->
+          <path d="M125 65 H175 C195 65 205 82 205 105 V182 C205 188 200 192 194 192 H125 Z" fill="#9ec4d6" stroke="#5c534e" stroke-width="3" stroke-linejoin="round"/>
+          <!-- หิมะเกาะบนหลังคาด้านข้าง -->
+          <path d="M135 65 H175 C190 65 198 73 202 84 Q188 90 175 83 Q160 90 145 83 Z" fill="#ffffff" stroke="#5c534e" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- ตัวตู้จดหมายด้านหน้า -->
+          <path d="M62 105 C62 78 82 65 105 65 C128 65 148 78 148 105 V185 C148 190 144 192 139 192 H71 C66 192 62 190 62 185 Z" fill="#b8d8e8" stroke="#5c534e" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- ขอบหลังคาโค้ง -->
+          <path d="M58 105 C58 74 80 60 105 60 C130 60 152 74 152 105" fill="none" stroke="#d99b9b" stroke-width="7" stroke-linecap="round"/>
+          <path d="M58 105 C58 74 80 60 105 60 C130 60 152 74 152 105" fill="none" stroke="#5c534e" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- หมวกซานต้าจิ๋วเอียงมุมซ้ายบนหลังคา -->
+          <g transform="translate(52, 34) rotate(-18)">
+            <path d="M12 36 Q24 8 44 16 Q34 26 36 36 Z" fill="#d99b9b" stroke="#5c534e" stroke-width="2.3" stroke-linejoin="round"/>
+            <rect x="8" y="33" width="32" height="8" rx="4" fill="#ffffff" stroke="#5c534e" stroke-width="2.2"/>
+            <circle cx="46" cy="17" r="5" fill="#ffffff" stroke="#5c534e" stroke-width="2"/>
+          </g>
+
+          <!-- ช่องหย่อนจดหมาย -->
+          <rect x="76" y="102" width="58" height="11" rx="5.5" fill="#5c534e"/>
+          <path d="M73 100 H137" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- พวงมาลัยคริสต์มาสจิ๋ว (Wreath) ใต้ช่องจดหมาย -->
+          <circle cx="105" cy="131" r="11" fill="none" stroke="#9ec296" stroke-width="5"/>
+          <circle cx="105" cy="131" r="13.5" fill="none" stroke="#5c534e" stroke-width="1.8"/>
+          <circle cx="105" cy="131" r="8.5" fill="none" stroke="#5c534e" stroke-width="1.8"/>
+          <!-- โบว์แดงบนพวงมาลัย -->
+          <path d="M101 120 L105 123 L109 120 L108 125 L102 125 Z" fill="#d99b9b" stroke="#5c534e" stroke-width="1.5" stroke-linejoin="round"/>
+
+          <!-- แป้นรูกุญแจทองเหลือง -->
+          <circle cx="105" cy="164" r="14" fill="#f7e49c" stroke="#5c534e" stroke-width="2.5"/>
+        </svg>
+
+        <!-- ปุ่มรูกุญแจ -->
+        <button id="keyhole-btn" class="keyhole" title="ไขกุญแจเปิดตู้" aria-label="ไขกุญแจเปิดตู้">
+          <span class="keyhole-icon">🔒</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ปุ่มควบคุมหลัก (อยู่ด้านล่างตู้จดหมายเสมอ) -->
+    <div class="controls">
+      <button id="open-write-btn" class="btn-primary">เขียนจดหมายหย่อนตู้</button>
+      <button id="draw-winner-btn" class="btn-primary hidden">สุ่มหยิบจดหมายผู้โชคดี</button>
+    </div>
+  </main>
+
+  <!-- Modal 1: ฟอร์มเขียนจดหมาย -->
+  <div id="write-modal" class="modal hidden">
+    <div class="paper-card">
+      <button class="close-btn" data-close="write-modal">×</button>
+      <h2>เขียนจดหมายถึงเรา</h2>
+      <form id="letter-form">
+        <label>ชื่อผู้ส่ง *
+          <input type="text" id="sender-name" required placeholder="ชื่อเล่น หรือชื่อจริง">
+        </label>
+        <label>ที่อยู่ (สำหรับจัดส่งของรางวัล) *
+          <textarea id="sender-address" rows="2" required placeholder="บ้านเลขที่ ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+        </label>
+        <label>เบอร์โทรศัพท์ *
+          <input type="tel" id="sender-phone" required placeholder="08X-XXX-XXXX">
+        </label>
+        <label>ข้อความสั้นๆ
+          <textarea id="sender-message" rows="3" placeholder="เขียนความรู้สึกหรือข้อความน่ารักๆ..."></textarea>
+        </label>
+        <label>แนบรูปภาพ (ไม่เกิน 1 รูป)
+          <input type="file" id="sender-image" accept="image/*">
+        </label>
+        <button type="submit" id="submit-letter-btn" class="btn-primary full-width">พับซอง & ส่งเข้าตู้</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: ใส่รหัสไขกุญแจ -->
+  <div id="unlock-modal" class="modal hidden">
+    <div class="paper-card small-card">
+      <button class="close-btn" data-close="unlock-modal">×</button>
+      <h2>ไขกุญแจเปิดตู้จดหมาย</h2>
+      <p class="sub-text">กรอกรหัสผ่านแอดมินเพื่อเปิดตู้สุ่มผู้โชคดี</p>
+      <form id="unlock-form">
+        <input type="password" id="admin-password" required placeholder="กรอกรหัสผ่าน...">
+        <button type="submit" id="unlock-submit-btn" class="btn-primary full-width">ไขกุญแจ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: เปิดซองโชว์ผู้โชคดี -->
+  <div id="winner-modal" class="modal hidden">
+    <div class="paper-card winner-card">
+      <button class="close-btn" data-close="winner-modal">×</button>
+      <div class="winner-tag">ผู้โชคดีประจำกิจกรรม</div>
+      <h2 id="winner-name">ชื่อผู้โชคดี</h2>
+      <p id="winner-message" class="winner-msg">ข้อความจากจดหมาย...</p>
+      <div id="winner-image-box" class="winner-img-box hidden">
+        <img id="winner-image" src="" alt="รูปภาพที่แนบมา">
+      </div>
+      <button id="draw-again-btn" class="btn-secondary">สุ่มหยิบอีกฉบับ</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

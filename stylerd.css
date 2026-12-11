@@ -1,0 +1,472 @@
+:root {
+  --bg-cream: #fdfbf7;
+  --paper-white: #fffdf9;
+  --powder-blue: #b8d8e8;
+  --butter-yellow: #f7e49c;
+  --rose-muted: #d99b9b;
+  --text-main: #5c534e;
+  --text-light: #8c827c;
+  --border-soft: #e6dfd5;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Mali', cursive, sans-serif;
+  color: var(--text-main);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(#e8e1d5 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+  padding: 24px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--butter-yellow);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin: 0 0 24px;
+}
+
+/* ตู้จดหมาย SVG ละมุนๆ */
+.mailbox-stage {
+  position: relative;
+  height: 310px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.mailbox {
+  position: relative;
+  width: 240px;
+  height: 295px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.mailbox.shake {
+  animation: gentleShake 0.6s ease;
+}
+
+/* ปุ่มรูกุญแจวางทับตำแหน่งแป้นทองเหลืองใน SVG */
+.keyhole {
+  position: absolute;
+  top: 135px;
+  left: 82px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.keyhole:hover {
+  transform: scale(1.2);
+}
+
+/* แอนิเมชั่นธงตู้จดหมาย */
+.mailbox-flag {
+  transform-origin: 195.5px 148px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mailbox.has-mail .mailbox-flag {
+  transform: rotate(-25deg);
+}
+
+/* ซองจดหมายแอนิเมชั่น (ปรับตำแหน่งให้ลงช่องเสียบ SVG พอดี) */
+.envelope {
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 62px);
+  width: 72px;
+  height: 46px;
+  background: var(--paper-white);
+  border: 2.5px solid var(--text-main);
+  border-radius: 6px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.envelope-heart {
+  color: var(--rose-muted);
+  font-size: 1.1rem;
+}
+
+.animate-drop {
+  animation: dropIntoSlot 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-pop-out {
+  animation: popOutFromSlot 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes dropIntoSlot {
+  0% { transform: translateY(-10px) scale(1.05); opacity: 1; }
+  55% { transform: translateY(55px) scale(0.8) rotate(-5deg); opacity: 1; }
+  85% { transform: translateY(88px) scale(0.5); opacity: 1; }
+  100% { transform: translateY(96px) scale(0.25); opacity: 0; }
+}
+
+@keyframes popOutFromSlot {
+  0% { transform: translateY(96px) scale(0.25); opacity: 0; }
+  60% { transform: translateY(-5px) scale(1.1) rotate(4deg); opacity: 1; }
+  100% { transform: translateY(15px) scale(1.25); opacity: 1; }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+/* ซองจดหมายแอนิเมชั่น */
+.envelope {
+  position: absolute;
+  top: 10px;
+  width: 80px;
+  height: 52px;
+  background: var(--paper-white);
+  border: 2px solid var(--text-main);
+  border-radius: 6px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.envelope-heart {
+  color: var(--rose-muted);
+  font-size: 1.2rem;
+}
+
+.animate-drop {
+  animation: dropIntoSlot 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-pop-out {
+  animation: popOutFromSlot 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes dropIntoSlot {
+  0% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+  50% { transform: translateY(70px) scale(0.85) rotate(-6deg); opacity: 1; }
+  85% { transform: translateY(115px) scale(0.55); opacity: 1; }
+  100% { transform: translateY(125px) scale(0.3); opacity: 0; }
+}
+
+@keyframes popOutFromSlot {
+  0% { transform: translateY(125px) scale(0.3); opacity: 0; }
+  60% { transform: translateY(-10px) scale(1.15) rotate(4deg); opacity: 1; }
+  100% { transform: translateY(10px) scale(1.25); opacity: 1; }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* ปุ่มและฟอร์ม */
+.btn-primary {
+  background: var(--rose-muted);
+  color: #fff;
+  border: 2px solid var(--text-main);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--text-main);
+  transition: transform 0.1s;
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--butter-yellow);
+  border: 2px solid var(--text-main);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+.full-width { width: 100%; margin-top: 12px; }
+.hidden { display: none !important; }
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(92, 83, 78, 0.4);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.paper-card {
+  background: var(--paper-white);
+  border: 2px solid var(--text-main);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  text-align: left;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.small-card { max-width: 320px; text-align: center; }
+.winner-card { text-align: center; }
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--powder-blue);
+}
+
+.winner-tag {
+  display: inline-block;
+  background: var(--powder-blue);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.winner-msg {
+  background: var(--bg-cream);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-soft);
+  white-space: pre-wrap;
+}
+
+.winner-img-box img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 10px;
+  border: 2px solid var(--border-soft);
+  margin-top: 10px;
+}
+
+
+@media (max-width: 480px) {
+  body {
+    align-items: flex-start;
+    padding: 16px 0;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .header h1 {
+    font-size: 1.35rem;
+  }
+
+  .badge {
+    font-size: 0.8rem;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+  }
+
+  /* ย่อตู้จดหมายให้พอดีจอเล็ก */
+  .mailbox-stage {
+    height: 270px;
+  }
+
+  .mailbox svg {
+    width: 205px;
+    height: 252px;
+  }
+
+  /* ปรับตำแหน่งปุ่มรูกุญแจให้ตรงกับ SVG ที่ย่อลง */
+  .keyhole {
+    top: 116px;
+    left: 70px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+
+  /* ปรับซองจดหมายให้ลงช่องหย่อนพอดี */
+  .envelope {
+    width: 62px;
+    height: 40px;
+    left: calc(50% - 53px);
+  }
+
+  /* การ์ด Modal ให้เต็มพื้นที่สบายตา */
+  .paper-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  input, textarea {
+    font-size: 16px; /* กัน iOS ซูมเข้าเวลาจิ้มช่องกรอกข้อมูล */
+  }
+}
+
+/* ปรับตำแหน่งรูกุญแจให้ตรงแป้นทองเหลืองของ SVG ตัวใหม่ */
+.keyhole {
+  top: 137px;
+  left: 82px;
+}
+
+/* ระบบหิมะตกนุ่มๆ */
+#snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(184, 216, 232, 0.9);
+  user-select: none;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(50vh) translateX(15px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(105vh) translateX(-10px) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+/* จัดวางบนหน้าจอมือถือ (ปุ่มอยู่ด้านล่างตู้จดหมายชัดเจน) */
+@media (max-width: 480px) {
+  body {
+    align-items: stretch;
+  }
+
+  .container {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 16px 32px;
+  }
+
+  .header h1 {
+    font-size: 1.35rem;
+  }
+
+  .mailbox-stage {
+    flex: 1;
+    height: auto;
+    min-height: 270px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .mailbox {
+    width: 220px;
+    height: 270px;
+  }
+
+  .mailbox svg {
+    width: 220px;
+    height: 270px;
+  }
+
+  .keyhole {
+    top: 125px;
+    left: 74px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .controls {
+    width: 100%;
+    padding-top: 8px;
+    z-index: 10;
+  }
+
+  .controls .btn-primary {
+    width: 100%;
+    max-width: 290px;
+    padding: 14px 24px;
+    font-size: 1.05rem;
+  }
+
+  input, textarea {
+    font-size: 16px; /* กัน iOS ซูมอัตโนมัติเวลาจิ้มกรอกฟอร์ม */
+  }
+}
