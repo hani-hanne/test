@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>little mlue</title>
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@400;600&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-content"></div>
+            <img src="img/icon.png" alt="Loading" class="character">
+        </div>
+    </div>
+    
+
+    <!-- โครงสร้าง Popup แจ้งเตือน 
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3 class="modal-title" style="color: var(--text-active); margin-bottom: 12px; font-size: 20px;">
+                ประกาศจาก LITTLE MLUE ✿
+            </h3>
+            <div class="modal-content" style="color: var(--text-main); font-size: 15px; line-height: 1.6; margin-bottom: 25px;">
+                ใครสั่งหนังสือมาช่วงนี้เดี๋ยวทางเราจะแถม<br>
+                ตัวที่คั่นหนังสือ 4 อัน (4 ฤดู) ไปให้นะคะ <br>
+                ในเล่มจะมีแบบสุ่ม 2 + แถม 4 <br>
+                รวมทั้งหมดเป็น 6 อัน! <br>
+                จัดส่งอีกครั้งในวันที่ 1 พฤศจิกายน<br>ขออภัยในความไม่สะดวกนะค้า 🙇🏻‍♀️✨<br>
+
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" id="closeModalBtn" style="flex: 1; padding: 10px; border-radius: 20px; border: none; cursor: pointer;">
+                    ปิด
+                </button>
+            </div>
+        </div>
+    </div>-->
+    
+    
+    <div id="main-content" style="display: none;">
+        <img src="img/mobai-halloween.png" class="halloween-garland" alt="" aria-hidden="true"/>
+        <section id="home" class="hero-section">
+            <img src="img/23C58E1B-DD30-4058-9885-B6F803C785AA.png" alt="Kid Photo" class="kid-photo">
+    
+            <div class="content-wrapper">
+                <h1 id="greeting">สวัสดี</h1>
+                <h2>Welcome to LITTLE MLUE’s world</h2>
+                
+                <article class="bio-box">
+                    <h2>🕰️시계의 세계와 계절의 색<br>โลกของนาฬิกาและสีของฤดู🍂</h2>
+                    <p>
+                        <span class="lang-en">Our book tells someone’s story through four seasons, each represented by colors that may not be visible to anyone other than yourself.<br>For our first edition, the story is available in Korean🇰🇷 and Thai🇹🇭.<br>Follow along for more ✿◕ ‿ ◕✿</span>
+                        <span class="lang-th">หนังสือที่เล่าเรื่องราวผ่านการเติบโตผ่านแต่ละฤดูกาลโดย<br>การพิมพ์ครั้งแรกนี้ จะมีเป็น version ภาษาเกาหลี🇰🇷และภาษาไทย🇹🇭<br>ติดตามสำหรับเล่มอื่น ๆ ได้ผ่านเว็ปนี้ค่า  ✿◕ ‿ ◕✿</span>
+                        <span class="lang-ko">눈을 감을 때 더욱 선명해지는 색으로, 사계절을 그리며 성장하는 누군가의 이야기를 담은 책입니다.이번 초판은 한국어 🇰🇷·태국어 🇹🇭 버전으로 출간되었습니다.<br>앞으로의 이야기들도 이곳에서 함께해 주세요 ✿◕ ‿ ◕✿</span>
+                    </p>
+                </article>
+                
+
+                <div class="social-buttons">
+                    <a href="https://www.tiktok.com/@monajung23" target="_blank" class="btn"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/jung__mn___/" target="_blank" class="btn"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- ย้ายรูปเด็กมาไว้ฝั่งขวาตรงนี้ (อยู่ในกรอบแดง) -->
+            
+
+            <div class="top-controls">
+                <button id="themeToggle" class="theme-toggle-btn">
+                    <i id="themeIcon" class="fa-solid fa-sun"></i>
+                </button>
+                <div class="lang-selector">
+                    <button class="lang-btn">
+                        <i class="fa-solid fa-globe"></i>
+                        <span class="lang-th">TH</span>
+                        <span class="lang-ko" style="display:none;">KO</span>
+                        <span class="lang-en" style="display:none;">EN</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-item lang-option" data-lang="th">ไทย (TH)</div>
+                        <div class="lang-item lang-option" data-lang="ko">한국어 (KO)</div>
+                        <div class="lang-item lang-option" data-lang="en">English (EN)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+       
+    </div>
+    <!--<div class="main-container">
+    <div class="header-section">
+        <img src="img/Gemini_Generated_Image_tbmwkytbmwkytbmw.png" class="theme-img-light">
+        <img src="img/Gemini_Generated_Image_.png" class="theme-img-dark">
+    </div>
+    </div>-->
+
+   
+        <div class="web-container">
+            <header class="navbar">
+                
+                <div class="promo-banner">
+                <div class="promo-box">
+                    <span class="lang-th"><span style="font-size: small;">จัดพิมพ์เพียงครั้งเดียว <br>ไม่มีการพิมพ์ซ้ำ</span></span>
+                    <span class="lang-en"><span>A Once in a Lifetime Edition</span></span>
+                    <span class="lang-ko"><span>단 한 번의 특별한 에디션</span></span>
+                    
+                    
+                    <!-- 1. รูปภาพ (อยู่ฝั่งซ้าย) -->
+                    <div class="promo-img">
+                        <img src="img/350C83CE-9F2F-4E93-815B-D081356CED35.jpeg" alt="Book Bookmark">
+                    </div>
+                    
+                    <!-- 2. กลุ่มข้อความ (อยู่ฝั่งขวา) -->
+                    <div class="promo-content">
+                        
+                        <!-- ข้อความส่วนบน (ของแถม / ที่คั่นหนังสือ) -->
+                        <div class="promo-top">
+                            <span class="lang-ko"><i class="fa-solid fa-gift"></i> <span>사은품 증정! <br> 리미티드 에디션 <br>랜덤 책갈피 2종 중 1종 랜덤!</span></span>
+                            <span class="lang-th"><i class="fa-solid fa-gift"></i> <span>แถมฟรี! ที่คั่นหนังสือ <br>Limited Edition แบบสุ่ม 2 ลาย</span></span>
+                            <span class="lang-en"><i class="fa-solid fa-gift"></i> <span>Free gift! <br> Limited Edition random bookmark (2 designs)!</span></span>
+                        </div>
+                        
+                        <!-- ข้อความส่วนล่าง (เลขประจำเล่ม) -->
+                        <div class="keyword">
+                            <span class="lang-th"><span>"ด้านหลังหนังสือจะมี No. ประจำเล่มที่ไม่ซ้ำกันค่า"</span></span>
+                            <span class="lang-ko"><span>"책 뒷면에는 고유한 No.가 적혀 있습니다."</span></span>
+                            <span class="lang-en"><span>"There will be a unique book number (No.) on the back of each book."</span></span>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            </div>
+                <nav class="nav-links">
+                    <a href="random.html" class="event-banner-btn">✨ ตู้จดหมายส่งความสุข ✨</a>
+                    
+                    <a href="index.html" class="active">
+                        <span class="lang-th">หน้าแรก</span>
+                        <span class="lang-ko">홈</span>
+                        <span class="lang-en">HOME</span>
+                    </a>
+
+                    <a href="order.html">
+                        <span class="lang-th">สั่งซื้อ</span>
+                        <span class="lang-ko">주문하기</span>
+                        <span class="lang-en">ORDER</span>
+                    </a>
+                    
+                    <a href="track.html">
+                        <span class="lang-th">สถานะ</span>
+                        <span class="lang-ko">조회</span>
+                        <span class="lang-en">TRACK</span>
+                    </a>
+                    <a href="contact.html">
+                        <span class="lang-th">ติดต่อ</span>
+                        <span class="lang-ko">문의하기</span>
+                        <span class="lang-en">CONTACT</span>
+                    </a>
+                </nav>
+            </header>
+
+            <main class="main-card" >
+                <div class="content-grid">
+                    <div class="book-cover">
+                        <!-- เพิ่มป้าย Limited ไว้ตรงนี้เพื่อให้เกาะติดรูปเล่มใหญ่ -->
+                        <!--<span class="limited-tag">Special Limited SET</span>--->
+                        <div class="stamp-con">
+                            <div class="minimal-stamp">
+                                <span class="stamp-bottom">ยอดขายมากกว่า</span>
+                                <span class="stamp-top">800 เล่ม</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <div class="book-details">
+                        <div class="book-cover-mini">
+                            <div class="card-box">
+                                <!-- ย้ายรูปภาพเข้ามาไว้ข้างใน .card-box ตรงนี้ -->
+                                <img src="img/minibook-removebg-preview.png" alt="The World of Time Cover" onerror="this.src='https://via.placeholder.com/150x200?text=Book+Cover'">
+                            </div>
+                        </div>
+
+                        <h1 class="book-title-th">
+                            <span class="lang-th">โลกของนาฬิกา<br>และ<br>สีของฤดู</span>
+                            <span class="lang-ko">시계의 세계<br>와<br>계절의 색</span>
+                            <span class="lang-en">The World of Time<br>and<br>Colors of the Seasons</span>
+                        </h1>
+                        <h4>LITTLE MLUE </h4>
+                        <!--<h5>
+                            <span class="lang-ko">모든 이가 보지 못할 색채를 통해, 계절의 변화 속에서 성장해 나가는 이야기를 담은 캐릭터입니다. 한국어🇰🇷와 태국어🇹🇭로 전해집니다. <br>블럭키어데이(Bluckyaday) 작가님과 협업하여 "리미티드 에디션"으로 제작된 도서이며, 책 뒷면에는 겹치지 않는 고유의 No.가 스탬핑되어 있습니다. 🫶🏻📚</span>
+                            <span class="lang-th">เป็นตัวละครที่ถูกเล่าเรื่องราวผ่านการเติบโตในแต่ละฤดูกาล ในรูปแบบของสีที่ทุกคนอาจมองไม่เห็น ผ่านภาษาเกาหลี🇰🇷และภาษาไทย🇹🇭 
+                            <br>ทางเราทำหนังสือ collaboration กับนักวาด Bluckyaday ออกมาในรูปแบบ "limited edition" ด้านหลังหนังสือจะมีปั๊ม No. ของหนังสือ ซึ่งจะไม่ซ้ำกันค่ะ🫶🏻📚</span>
+                            <span class="lang-en">A character whose story is told through growth in each season, in the form of colors that everyone may not see, through Korean🇰🇷 and Thai🇹🇭. <br>We made a collaboration book with illustrator Bluckyaday in a "limited edition" format. The back of the book will have a non-repeating No. stamp of the book. 🫶🏻📚</span>
+                        </h5>-->
+                        <h4>
+                            <span class="lang-ko">1인당 1~3권 구매 가능</span>
+                            <span class="lang-th">จำกัดการซื้อ 1-3 เล่มต่อคน</span>
+                            <span class="lang-en">Limit 1-3 books per person</span>
+                        </h4>
+                        <h3> --- </h3>
+                        <div class="author-credits">
+                            <p>
+                                <span class="label">
+                                    <span class="lang-th">ภาษาไทย</span>
+                                    <span class="lang-ko">지은이</span>
+                                    <span class="lang-en">Thai Version</span>
+                                </span> 
+                                <span class="lang-th">พิชามญชุ์</span>
+                                <span class="lang-ko">정모나</span>
+                                <span class="lang-en">Mona jung(Pichamon)</span>
+                            </p>
+                            <p>
+                                <span class="label">
+                                    <span class="lang-th">ภาษาเกาหลี</span>
+                                    <span class="lang-ko">한국어</span>
+                                    <span class="lang-en">Korean Version</span>
+                                </span> 
+                                <span class="lang-th">พิชามญชุ์, ยงอันลี</span>
+                                <span class="lang-ko">정모나, 이용안</span>
+                                <span class="lang-en">Mona Jung(Pichamon), Yong-an Lee</span>
+                            </p>
+                            <p>
+                                <span class="label">
+                                    <span class="lang-th">ภาพประกอบ</span>
+                                    <span class="lang-ko">그림</span>
+                                    <span class="lang-en">Illustration</span>
+                                </span> 
+                                <span>bluckyaday</span>
+                            </p>
+                        </div>
+                        <div class="action-container">
+                            <div class="action-buttons-top">
+                                <a href="preview.html" class="btn btn-action" style="text-decoration:none;">
+                                    <span class="lang-th">ทดลองอ่านเนื้อหา</span>
+                                    <span class="lang-ko">책 미리보기</span>
+                                    <span class="lang-en">READ A PREVIEW</span>
+                                </a>
+                                <a href="review.html" class="btn btn-action" style="text-decoration:none;">
+                                    <span class="lang-th">รีวิว</span>
+                                    <span class="lang-ko">후기</span>
+                                    <span class="lang-en">Review</span>
+                                </a>
+                            </div>
+                            <a href="order.html" class="btn btn-action btn-full" style="text-decoration:none;">
+                                <span class="lang-th">สั่งซื้อสินค้า</span>
+                                <span class="lang-ko">주문하기</span>
+                                <span class="lang-en">PLACE AN ORDER</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-grid" style="margin-bottom: 40px;">
+                    <div class="book-cover">
+                        <!-- เพิ่มป้าย Limited ไว้ตรงนี้เพื่อให้เกาะติดรูปเล่มใหญ่ -->
+                        <span class="limited-tag">Special Limited SET</span>
+                    </div>
+
+                    <div class="book-details">
+                        <div class="book-cover-mini">
+                            <div class="card-box">
+                                <!-- ย้ายรูปภาพเข้ามาไว้ข้างใน .card-box ตรงนี้ -->
+                                <img src="img/minibook-removebg-preview.png" alt="The World of Time Cover" onerror="this.src='https://via.placeholder.com/150x200?text=Book+Cover'">
+                            </div>
+                        </div>
+
+                        <h1 class="book-title-th">
+                            <span class="lang-th">โลกของนาฬิกา<br>และ<br>สีของฤดู</span>
+                            <span class="lang-ko">시계의 세계<br>와<br>계절의 색</span>
+                            <span class="lang-en">The World of Time<br>and<br>Colors of the Seasons</span>
+                        </h1>
+                        <h4>LITTLE MLUE </h4>
+                        <!--<h5>
+                            <span class="lang-ko">모든 이가 보지 못할 색채를 통해, 계절의 변화 속에서 성장해 나가는 이야기를 담은 캐릭터입니다. 한국어🇰🇷와 태국어🇹🇭로 전해집니다. <br>블럭키어데이(Bluckyaday) 작가님과 협업하여 "리미티드 에디션"으로 제작된 도서이며, 책 뒷면에는 겹치지 않는 고유의 No.가 스탬핑되어 있습니다. 🫶🏻📚</span>
+                            <span class="lang-th">เป็นตัวละครที่ถูกเล่าเรื่องราวผ่านการเติบโตในแต่ละฤดูกาล ในรูปแบบของสีที่ทุกคนอาจมองไม่เห็น ผ่านภาษาเกาหลี🇰🇷และภาษาไทย🇹🇭 <br>ทางเราทำหนังสือ collaboration กับนักวาด Bluckyaday ออกมาในรูปแบบ "limited edition" ด้านหลังหนังสือจะมีปั๊ม No. ของหนังสือ ซึ่งจะไม่ซ้ำกันค่ะ🫶🏻📚</span>
+                            <span class="lang-en">A character whose story is told through growth in each season, in the form of colors that everyone may not see, through Korean🇰🇷 and Thai🇹🇭. <br>We made a collaboration book with illustrator Bluckyaday in a "limited edition" format. The back of the book will have a non-repeating No. stamp of the book. 🫶🏻📚</span>
+                        </h5>-->
+                        <h4>
+                            <span class="lang-ko">4권</span>
+                            <span class="lang-th">4 เล่ม</span>
+                            <span class="lang-en">4 books</span>
+                        </h4>
+                        <h5 style="color: steelblue; padding: 10px;">
+                            <span class="lang-ko">"북마크 전종 세트 + 시크릿 1종 증정 보장"</span>
+                            <span class="lang-th">"การันตีลายที่คั่นหนังสือได้ครบทุกลาย + แถม secret"</span>
+                            <span class="lang-en">"Guaranteed all bookmark designs + includes a secret bonus design."</span>
+                        </h5>
+                        <h3> --- </h3>
+                        <div class="author-credits">
+                            <p>
+                                <span class="label">
+                                    <span class="lang-th">ภาษาไทย</span>
+                                    <span class="lang-ko">지은이</span>
+                                    <span class="lang-en">Thai Version</span>
+                                </span> 
+                                <span class="lang-th">พิชามญชุ์</span>
+                                <span class="lang-ko">정모나</span>
+                                <span class="lang-en">Mona jung(Pichamon)</span>
+                            </p>
+                            <p>
+                                <span class="label">
+                                    <span class="lang-th">ภาษาเกาหลี</span>
+                                    <span class="lang-ko">한국어</span>
+                                    <span class="lang-en">Korean Version</span>
+                                </span> 
+                                <span class="lang-th">พิชามญชุ์, ยงอันลี</span>
+                                <span class="lang-ko">정모나, 이용안</span>
+                                <span class="lang-en">Mona Jung(Pichamon), Yong-an Lee</span>
+                            </p>
+                            <p>
+                                <span class="label">
+                                    <span class="lang-th">ภาพประกอบ</span>
+                                    <span class="lang-ko">그림</span>
+                                    <span class="lang-en">Illustration</span>
+                                </span> 
+                                <span>bluckyaday</span>
+                            </p>
+                        </div>
+
+                        <div class="action-container">
+                            <!-- สองปุ่มด้านบนเรียงคู่กัน -->
+                            <div class="action-buttons-top">
+                                <a href="preview.html" class="btn btn-action" style="text-decoration:none;">
+                                    <span class="lang-th">ทดลองอ่านเนื้อหา</span>
+                                    <span class="lang-ko">책 미리보기</span>
+                                    <span class="lang-en">READ A PREVIEW</span>
+                                </a>
+                                <a href="review.html" class="btn btn-action" style="text-decoration:none;">
+                                    <span class="lang-th">รีวิว</span>
+                                    <span class="lang-ko">후기</span>
+                                    <span class="lang-en">Review</span>
+                                </a>
+                            </div>
+                            <a href="sporder.html" class="btn btn-action btn-full" style="text-decoration:none;">
+                                <span class="lang-th">สั่งซื้อสินค้า</span>
+                                <span class="lang-ko">주문하기</span>
+                                <span class="lang-en">PLACE AN ORDER</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- ใน index.html วางไว้ท้ายสุดก่อนปิด </body> -->
+    <div class="footer-wrapper">
+        <footer class="footer">
+            <audio id="bgmusic" src="musie/bgmusie.mp3" autoplay loop></audio>
+                <button onclick="toggleAudio()" style="background: none; border: none; cursor: pointer;">
+                    <!-- เริ่มต้นแสดงรูปตอนเปิดเสียงเลย -->
+                    <img id="soundIcon" src="music-img/openmuisc.gif" class="pig" style="cursor: pointer;" alt="bg-music">
+                </button>
+            <div class="footer-content">
+                <p>
+                    <span>© 2026 Little mlue</span>
+                </p>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/jung__mn___/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@monajung23"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/@mymonajung"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <h6 style="color: lightgray;">WEB By nnrc.km <a href="https://www.instagram.com/nnrc.km/"><i class="fa-brands fa-instagram" style="color: lightgray;"></i></a></h6>    
+            </div>
+        </footer>
+    </div>
+        </div>
+    <script>
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const body = document.body;
+            let particleInterval = null;
+
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    body.classList.add('dark-theme');
+                    if(themeIcon) { themeIcon.className = 'fa-solid fa-sun'; themeIcon.style.color = '#f59e0b'; }
+                    startFallingEffect('snow');
+                } else {
+                    body.classList.remove('dark-theme');
+                    if(themeIcon) { themeIcon.className = 'fa-solid fa-cloud'; themeIcon.style.color = '#94a3b8'; }
+                    startFallingEffect('flower');
+                }
+                localStorage.setItem('selectedTheme', theme);
+            }
+
+            function startFallingEffect(type) {
+                if (particleInterval) clearInterval(particleInterval);
+                document.querySelectorAll('.falling-particle').forEach(el => el.remove());
+                const items = type === 'snow' ? ['❄', '✧', '•'] : ['🍂'];
+                const colors = type === 'snow' ? ['#ffffff', '#e2e8f0', '#93c5fd'] : ['#f43f5e', '#fda4af', '#f472b6'];
+                particleInterval = setInterval(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'falling-particle';
+                    const startLeft = Math.random() * window.innerWidth;
+                    const duration = Math.random() * 4 + 4;
+                    const fontSize = Math.random() * 12 + 10;
+                    particle.innerText = items[Math.floor(Math.random() * items.length)];
+                    particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.left = startLeft + 'px';
+                    particle.style.fontSize = fontSize + 'px';
+                    particle.style.animationDuration = duration + 's';
+                    document.body.appendChild(particle);
+                    setTimeout(() => { particle.remove(); }, duration * 1000);
+                }, 300);
+            }
+
+            if(themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', function() {
+                    const currentTheme = body.classList.contains('dark-theme') ? 'light' : 'dark';
+                    applyTheme(currentTheme);
+                });
+            }
+            applyTheme(localStorage.getItem('selectedTheme') || 'dark');
+            const savedTheme = localStorage.getItem('selectedTheme') || 'dark';
+            applyTheme(savedTheme);
+
+            const langOptions = document.querySelectorAll('.lang-option');
+            function changeLanguage(lang) {
+                localStorage.setItem('selectedLanguage', lang);
+                document.querySelectorAll('.lang-th, .lang-ko, .lang-en').forEach(el => el.classList.add('lang-hidden'));
+                document.querySelectorAll('.lang-' + lang).forEach(el => el.classList.remove('lang-hidden'));
+            }
+            langOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    changeLanguage(this.getAttribute('data-lang'));
+                });
+            });
+            changeLanguage(localStorage.getItem('selectedLanguage') || 'th');
+        });
+        window.addEventListener("load", function() {
+            const loadingScreen = document.getElementById("loading-screen");
+            const mainContent = document.getElementById("main-content");
+            
+            // เช็คว่าเคยโหลดไปแล้วหรือยังใน Session นี้
+            if (sessionStorage.getItem("hasLoaded")) {
+                // ถ้าเคยโหลดแล้ว ซ่อนหน้า loading ทันทีโดยไม่มีดีเลย์
+                if (loadingScreen) loadingScreen.style.display = "none";
+                if (mainContent) mainContent.style.display = "block";
+            } else {
+                // ถ้ายัง ให้แสดง 3 วินาทีตามปกติ แล้วบันทึกสถานะลง sessionStorage
+                setTimeout(function() {
+                    if (loadingScreen) loadingScreen.style.display = "none";
+                    if (mainContent) mainContent.style.display = "block";
+                    sessionStorage.setItem("hasLoaded", "true");
+                }, 3000); 
+            }
+        });
+        // เปลี่ยนคำสวัสดี
+        const greetings = ["สวัสดี...", "你好...", "안녕하세요...", "こんにちは...", "Hello..."];
+        let i = 0;
+        setInterval(() => {
+            document.getElementById('greeting').innerText = greetings[i];
+            i = (i + 1) % greetings.length;
+        }, 2500);
+        document.addEventListener('click', function(e) {
+        // สร้าง element รูปดาว
+        const star = document.createElement('div');
+        star.innerHTML = '⭐'; // สามารถเปลี่ยนเป็นอีโมจิอื่นหรือรูปภาพได้
+        star.style.position = 'fixed';
+        star.style.left = e.clientX + 'px';
+        star.style.top = e.clientY + 'px';
+        star.style.fontSize = '20px';
+        star.style.pointerEvents = 'none';
+        star.style.transition = 'transform 0.6s ease, opacity 0.6s ease';
+        star.style.transform = 'translate(-50%, -50%) scale(0.5)';
+        star.style.zIndex = '99999';
+        
+        document.body.appendChild(star);
+
+        // สั่งให้ดาวขยายขึ้นและจางหายไป
+        setTimeout(() => {
+            star.style.transform = 'translate(-50%, -150%) scale(1.5)';
+            star.style.opacity = '0';
+        }, 20);
+
+        // ลบ element ทิ้งหลังจากอนิเมชันเล่นจบ
+        setTimeout(() => {
+            star.remove();
+        }, 600);
+    });
+    // เปิดหน้าต่าง Popup อัตโนมัติทันทีที่โหลดเว็บเสร็จ
+       // เปิดหน้าต่าง Popup (แสดงแค่ครั้งแรกครั้งเดียวใน Session นี้)
+        window.addEventListener('load', () => {
+            const modalOverlay = document.getElementById('modalOverlay');
+            if (modalOverlay) {
+                // เช็คว่าเคยแสดง Popup ไปแล้วหรือยังใน sessionStorage
+                if (!sessionStorage.getItem("popupShown")) {
+                    setTimeout(() => {
+                        modalOverlay.style.display = 'flex';
+                        // บันทึกสถานะว่าแสดงแล้ว จะได้ไม่เด้งขึ้นมาซ้ำอีก
+                        sessionStorage.setItem("popupShown", "true");
+                    }, 2500);
+                }
+            }
+        });
+
+        // ควบคุมการปิด Popup (รวมปุ่มปิดและตกลงให้ทำงานร่วมกันอย่างราบรื่น ไม่ซ้ำซ้อน)
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const actionModalBtn = document.getElementById('actionModalBtn');
+
+        function closeModal() {
+            if (modalOverlay) {
+                modalOverlay.style.display = 'none';
+            }
+        }
+
+        // เมื่อกดปุ่ม "ปิด"
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', closeModal);
+        }
+
+
+        // ปิดเมื่อคลิกพื้นที่ว่างรอบนอก (Overlay)
+        window.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+        //music
+        const music = document.getElementById("bgmusic");
+        const soundIcon = document.getElementById("soundIcon");
+        let isUserMuted = false; // ตัวจำสถานะว่าผู้ใช้ตั้งใจกดปิดเสียงเอง
+
+        if (music) {
+            music.volume = 0.30;
+
+            // พยายามเล่นอัตโนมัติทันทีที่เปิดเว็บ
+            music.play().then(() => {
+                if (soundIcon) soundIcon.src = "music-img/openmuisc.gif";
+            }).catch(() => {
+                // หากเบราว์เซอร์บล็อก ให้เริ่มเล่นเมื่อแตะหน้าจอครั้งแรก (เฉพาะตอนที่ยังไม่ถูกกดปิด)
+                const unlockAudio = () => {
+                    if (!isUserMuted) {
+                        music.muted = false;
+                        music.play();
+                        if (soundIcon) soundIcon.src = "music-img/openmuisc.gif";
+                    }
+                    document.removeEventListener("click", unlockAudio);
+                    document.removeEventListener("touchstart", unlockAudio);
+                };
+                document.addEventListener("click", unlockAudio);
+                document.addEventListener("touchstart", unlockAudio);
+            });
+        }
+
+        // ฟังก์ชันกดปุ่มรูปภาพเพื่อเปิด-ปิดเสียง
+        function toggleAudio(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (!music) return;
+
+            if (!music.paused && !music.muted) {
+                // สั่งปิดเสียง + หยุดเล่นชั่วคราว
+                isUserMuted = true;
+                music.muted = true;
+                music.pause();
+                if (soundIcon) soundIcon.src = "music-img/cloesmusic.png"; // แก้ชื่อไฟล์รูปปิดให้ตรงกับในเครื่อง
+            } else {
+                // สั่งเปิดเสียง + เล่นต่อ
+                isUserMuted = false;
+                music.muted = false;
+                music.play();
+                if (soundIcon) soundIcon.src = "music-img/openmuisc.gif";
+            }
+        }
+        // 1. หยุดเพลงทันทีเมื่อผู้ใช้พับหน้าจอ สลับแอป หรือกดปิดแท็บ
+        document.addEventListener("visibilitychange", () => {
+            const bgMusic = document.getElementById("bgmusic");
+            const thankAudio = document.getElementById("thankYouAudio");
+
+            if (document.hidden) {
+                // เมื่อหน้าเว็บถูกซ่อน/พับจอ -> สั่งหยุดเสียงทั้งหมดทันที
+                if (bgMusic) bgMusic.pause();
+                if (thankAudio) thankAudio.pause();
+            } else {
+                // เมื่อผู้ใช้กลับมาเปิดหน้าเว็บอีกครั้ง -> เล่นต่อเฉพาะกรณีที่ไม่ได้กดปิดเสียงไว้
+                if (bgMusic && localStorage.getItem("musicState") !== "muted") {
+                    bgMusic.play().catch(() => {});
+                }
+            }
+        });
+
+        // 2. บังคับตัดเสียงและเคลียร์ตัวเล่นทันทีเมื่อปิดหน้าเว็บหรือเปลี่ยนหน้า (แก้บั๊ก Safari/iPhone ค้าง)
+        window.addEventListener("pagehide", () => {
+            const bgMusic = document.getElementById("bgmusic");
+            const thankAudio = document.getElementById("thankYouAudio");
+
+            if (bgMusic) {
+                bgMusic.pause();
+                bgMusic.currentTime = 0;
+            }
+            if (thankAudio) {
+                thankAudio.pause();
+                thankAudio.currentTime = 0;
+            }
+        });
+
+
+    </script>
+    
+</body>
+</html>
